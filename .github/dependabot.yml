@@ -1,17 +1,18 @@
 version: 2
 
-multi-ecosystem-groups:
-  weekly:
-    schedule:
-      interval: weekly
-
 updates:
   - package-ecosystem: cargo
     directory: /
-    patterns: ["*"]
-    multi-ecosystem-group: weekly
+    schedule:
+      interval: weekly
+    groups:
+      cargo:
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directories: [/, /.github/actions/cargo-cache]
-    patterns: ["*"]
-    multi-ecosystem-group: weekly
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
