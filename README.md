@@ -279,7 +279,7 @@ harness. Miri checks the executed paths for undefined behavior.
 
 [Report a bug or suggest a feature](https://github.com/jg-byte/flowlimit/issues/new/choose).
 Patches are welcome. The [contribution guide](.github/CONTRIBUTING.md)
-covers local checks and the [one-time contributor agreement](CLA.md).
+covers local checks and the [contributor agreement](CLA.md).
 
 ## License
 

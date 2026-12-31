@@ -6,4 +6,9 @@
 
 <!-- List the checks you ran and their results. -->
 
-- [ ] I accept the [flowlimit Contributor License Agreement v1.0](https://github.com/jg-byte/flowlimit/blob/main/CLA.md) (first PR only).
+<!--
+After opening the PR, each external author posts the following comment to accept
+the contributor agreement at https://github.com/jg-byte/flowlimit/blob/main/CLA.md
+
+I accept the flowlimit Contributor License Agreement v1.0.
+-->

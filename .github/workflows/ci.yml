@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Test contributor agreement checks
+        run: python3 scripts/test-cla.py
       - name: Install Z3
         shell: bash
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z3
