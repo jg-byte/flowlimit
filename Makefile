@@ -28,10 +28,10 @@ test-style:
 	$(AST_GREP) test --config $(STYLE_CONFIG) --skip-snapshot-tests
 
 test:
-	cargo test --locked --no-default-features
-	cargo test --locked --no-default-features --features async-retry
-	cargo test --locked --no-default-features --features std
-	cargo test --locked --all-features
+	@TEST_REPORT_TITLE="Tests (core)" $(CARGO_TEST_REPORT) cargo test --locked --no-default-features
+	@TEST_REPORT_TITLE="Tests (core + async-retry)" $(CARGO_TEST_REPORT) cargo test --locked --no-default-features --features async-retry
+	@TEST_REPORT_TITLE="Tests (std)" $(CARGO_TEST_REPORT) cargo test --locked --no-default-features --features std
+	@TEST_REPORT_TITLE="Tests (all features)" $(CARGO_TEST_REPORT) cargo test --locked --all-features
 
 # Require a satisfiable model followed by an unsatisfiable counterexample.
 prove:
