@@ -275,6 +275,11 @@ implementation and concurrent callers.
 [Kani](src/proofs.rs) checks the Rust implementation over the bounds of each
 harness. Miri checks the executed paths for undefined behavior.
 
+## Contributing
+
+Read the [contribution guide](.github/CONTRIBUTING.md) and the
+[Contributor License Agreement](CLA.md) before your first pull request.
+
 ## License
 
 [GPL-3.0-only](LICENSE)
