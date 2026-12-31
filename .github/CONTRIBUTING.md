@@ -1,15 +1,19 @@
 # Contributing to flowlimit
 
-## First contribution
+[Open an issue](https://github.com/jg-byte/flowlimit/issues/new/choose) to report a bug
+or suggest a feature. A small example with the quota, request times and
+expected decisions helps us reproduce rate limiting problems.
+[Report vulnerabilities privately](SECURITY.md).
 
-Read the [Contributor License Agreement](../CLA.md). It allows the maintainer
-to distribute your contributions under open-source and commercial licenses.
-You retain copyright.
+## Your first pull request
 
-If you agree, post the [acceptance statement](../CLA.md#acceptance) as a
-comment on your first pull request. Each co-author posts their own comment.
-You only need to do this once for flowlimit. Signing commits is a separate
-requirement.
+Describe the change and how it affects callers. Include the checks you ran.
+
+You keep your copyright. The [contributor agreement](../CLA.md) lets the
+maintainer distribute and sublicense your work under open-source and
+proprietary licenses. If you agree, post the [acceptance statement](../CLA.md#acceptance)
+as a comment from your own account. Each author does this once for flowlimit.
+The same comment covers future pull requests under the same terms.
 
 ## Development
 
@@ -30,20 +34,21 @@ For changes to admission or retry behavior, include a regression test and
 check the [model and property tests](../README.md#verification). Exercise
 the relevant feature combinations, including those without `std`.
 
-Sign commits and open a pull request against `main`. Describe any observable
-changes to timing, storage or errors. Include the checks you ran.
+Sign commits and open a pull request against `main`.
 
-## Checking acceptance
+## Maintainer review
 
-Before merging, verify each contributor's acceptance. To find an earlier
-comment, replace `USERNAME` with their GitHub login in this search.
+Before merging an external contribution, check each author's acceptance.
+To find an earlier comment, replace `USERNAME` with the author's GitHub login.
 
 ```text
 repo:jg-byte/flowlimit is:pr commenter:USERNAME in:comments "flowlimit Contributor License Agreement"
 ```
 
-Open the original comment and verify its author and the agreement version.
-A search result alone does not establish who wrote the statement. Reuse
-the original acceptance for later contributions. If the terms change
-materially, assign the new agreement a distinct version and request
-acceptance before applying it to new contributions.
+Verify the author, statement and version on the original comment. Reuse it
+for later pull requests. Give changes to the terms a new version and ask
+contributors to accept it on their next pull request.
+
+Ask authors to submit patches from issues as pull requests before using
+them. Check third-party licenses separately for permission to distribute
+the material under both GPL-3.0-only and proprietary terms.

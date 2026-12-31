@@ -277,8 +277,9 @@ harness. Miri checks the executed paths for undefined behavior.
 
 ## Contributing
 
-Read the [contribution guide](.github/CONTRIBUTING.md) and the
-[Contributor License Agreement](CLA.md) before your first pull request.
+[Report a bug or suggest a feature](https://github.com/jg-byte/flowlimit/issues/new/choose).
+Patches are welcome. The [contribution guide](.github/CONTRIBUTING.md)
+covers local checks and the [one-time contributor agreement](CLA.md).
 
 ## License
 
