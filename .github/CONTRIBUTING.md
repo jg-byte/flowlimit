@@ -11,9 +11,9 @@ Describe the change and how it affects callers. Include the checks you ran.
 
 You keep your copyright. The [contributor agreement](../CLA.md) lets the
 maintainer distribute and sublicense your work under open-source and
-proprietary licenses. If you agree, post the [acceptance statement](../CLA.md#acceptance)
-as a comment from your own account. Each author does this once for flowlimit.
-The same comment covers future pull requests under the same terms.
+proprietary licenses. If you agree, check the box on your first pull
+request. Co-authors [accept by comment](../CLA.md#acceptance).
+If you have already accepted this version, skip or remove the checkbox.
 
 ## Development
 
@@ -39,15 +39,17 @@ Sign commits and open a pull request against `main`.
 ## Maintainer review
 
 Before merging an external contribution, check each author's acceptance.
-To find an earlier comment, replace `USERNAME` with the author's GitHub login.
+To find an earlier acceptance, replace `USERNAME` with the author's GitHub login.
 
 ```text
-repo:jg-byte/flowlimit is:pr commenter:USERNAME in:comments "flowlimit Contributor License Agreement"
+repo:jg-byte/flowlimit is:pr involves:USERNAME in:body,comments "flowlimit Contributor License Agreement" sort:created-asc
 ```
 
-Verify the author, statement and version on the original comment. Reuse it
-for later pull requests. Give changes to the terms a new version and ask
-contributors to accept it on their next pull request.
+Verify the version and confirm that the author checked the box or posted
+the co-author statement. For edited descriptions, check the edit history.
+If the record is unclear, ask the author to confirm. Never check the box
+for someone else. Reuse verified acceptance until the terms change.
+When the terms change, update the version in the agreement and PR template.
 
 Ask authors to submit patches from issues as pull requests before using
 them. Check third-party licenses separately for permission to distribute

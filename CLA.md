@@ -57,10 +57,11 @@ for a particular purpose.
 
 ## Acceptance
 
-To accept, post this comment from your own GitHub account on your first
-flowlimit pull request under this version. Each co-author accepts individually.
+To accept, check the agreement box in your first flowlimit pull request
+under this version. If someone else opens the pull request, accept as
+a co-author by posting this comment from your own GitHub account.
 
-> I accept version 1.0 of the flowlimit Contributor License Agreement.
+> I accept the flowlimit Contributor License Agreement v1.0.
 
 Your acceptance covers that pull request and future contributions to
 flowlimit under this version. Revised terms require separate acceptance

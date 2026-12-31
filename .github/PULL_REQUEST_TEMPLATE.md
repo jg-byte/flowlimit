@@ -6,9 +6,4 @@
 
 <!-- List the checks you ran and their results. -->
 
-<!--
-First contribution? Read the contributor agreement and post the
-acceptance statement in a separate comment. Each author does this
-once per version of the agreement.
-https://github.com/jg-byte/flowlimit/blob/main/CLA.md#acceptance
--->
+- [ ] I accept the [flowlimit Contributor License Agreement v1.0](https://github.com/jg-byte/flowlimit/blob/main/CLA.md) (first PR only).
