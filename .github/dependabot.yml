@@ -10,7 +10,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: github-actions
-    directories: [/, /.github/actions/cargo-cache]
+    directory: /
     schedule:
       interval: weekly
     groups:
