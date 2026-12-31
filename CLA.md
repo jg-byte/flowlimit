@@ -1,0 +1,74 @@
+# flowlimit Contributor License Agreement
+
+Version 1.0
+
+You retain copyright in your contributions. This agreement allows
+[jg-byte](https://github.com/jg-byte), the maintainer of flowlimit, to
+distribute them under open-source and proprietary licenses.
+
+## Scope
+
+A contribution is original work you intentionally submit, alone or with
+others, for inclusion in flowlimit through a pull request. Contributions
+include code, tests and documentation. Bug reports, feature requests
+and discussion are outside this agreement.
+
+You confirm that you own the rights you grant or have the owner's
+authorization, including any required permission from your employer.
+Identify third-party material separately and provide its source, license
+and any known restrictions.
+
+## Copyright
+
+You grant the maintainer a perpetual, worldwide, nonexclusive, irrevocable,
+royalty-free copyright license to prepare derivative works and to reproduce,
+publicly display, publicly perform, distribute and sublicense both your
+contributions and those derivative works. The maintainer may license these
+works under GPL-3.0-only or other terms, including commercial and
+proprietary licenses.
+
+Recipients receive copyright permissions under the license accompanying
+their copy of flowlimit.
+
+## Patent license
+
+You grant the maintainer and each recipient of flowlimit a perpetual,
+worldwide, nonexclusive, irrevocable, royalty-free patent license to
+make, have made, use, offer for sale, sell, import and otherwise
+transfer flowlimit.
+
+The license covers only patent claims that you have the right to license
+and that your contribution necessarily infringes, either alone or in
+combination with flowlimit as it existed when you submitted the contribution.
+
+### Termination for patent litigation
+
+A licensee's patent rights under this agreement terminate when that
+licensee files a lawsuit, cross-claim or counterclaim alleging direct or
+contributory patent infringement by flowlimit or by your contribution.
+
+## Transfer
+
+The maintainer may transfer its rights under this agreement to a successor
+that takes over flowlimit.
+
+## Warranty and support
+
+You have no obligation to provide support. Unless required by law or agreed
+in writing, you provide your contributions as is, without express or implied
+warranties, including title, noninfringement, merchantability or fitness
+for a particular purpose.
+
+## Acceptance
+
+To accept this agreement, post the following command as a new, unedited
+comment on a flowlimit pull request from your own GitHub account.
+
+```text
+/cla accept v1.0
+```
+
+Each author, including each co-author, accepts once per version. Your
+acceptance covers that pull request and your future contributions to
+flowlimit under this version. Revised terms require separate acceptance
+and leave rights already granted in effect.

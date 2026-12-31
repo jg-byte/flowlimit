@@ -275,6 +275,12 @@ implementation and concurrent callers.
 [Kani](src/proofs.rs) checks the Rust implementation over the bounds of each
 harness. Miri checks the executed paths for undefined behavior.
 
+## Contributing
+
+- [Report a bug or suggest a feature](https://github.com/jg-byte/flowlimit/issues/new/choose)
+- [Local checks and commit signing](.github/CONTRIBUTING.md)
+- [Contributor license agreement](CLA.md)
+
 ## License
 
 [GPL-3.0-only](LICENSE)

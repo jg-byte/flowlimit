@@ -1,0 +1,29 @@
+name: Bug report
+description: Report unexpected behavior in flowlimit
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Report vulnerabilities privately](https://github.com/jg-byte/flowlimit/security/advisories/new).
+        Use synthetic keys and timestamps. Remove credentials and customer data.
+
+        Suggestions are welcome here. The
+        [contributor agreement](https://github.com/jg-byte/flowlimit/blob/main/CLA.md)
+        applies only to pull requests.
+  - type: input
+    id: environment
+    attributes:
+      label: Version, target and enabled features
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce it?
+      description: Include the quota, request times and costs if relevant.
