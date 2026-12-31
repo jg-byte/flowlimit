@@ -39,16 +39,17 @@ jobs:
         with:
           persist-credentials: false
       - name: Reuse compiled dependencies
-        uses: jg-byte/actions/cargo-cache@e00d96d8a9660f4a5ca73b72ee61e09d24a63e35
+        uses: jg-byte/actions/cargo-cache@3fafd55abf790ad36d6c27b3e5f9476d7a5f48cd
       - name: Check formatting, Clippy and rustdoc
         run: make check-fmt lint doc
       - name: Set up pnpm
         id: pnpm
         if: ${{ !cancelled() }}
-        uses: jg-byte/actions/setup-pnpm@e00d96d8a9660f4a5ca73b72ee61e09d24a63e35
+        uses: jg-byte/actions/setup-pnpm@3fafd55abf790ad36d6c27b3e5f9476d7a5f48cd
       - name: Test the Rust style rules and scan the crate
         if: ${{ !cancelled() && steps.pnpm.outcome == 'success' }}
         run: make test-style style
+      - uses: jg-byte/actions/cargo-test@3fafd55abf790ad36d6c27b3e5f9476d7a5f48cd
       - name: Test all four feature combinations
         env:
           PROPTEST_CASES: "4096"
