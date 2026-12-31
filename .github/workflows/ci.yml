@@ -59,6 +59,30 @@ jobs:
       - name: Build the packaged crate
         run: cargo package --locked
 
+  kani:
+    name: Verify rate limiter proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Select proof inputs
+        id: scope
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: |
+          # PRs test the merge tree. Rebuild the verifier cache on main when the action changes.
+          inputs=(.github/workflows/ci.yml)
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            inputs+=(src Cargo.toml Cargo.lock)
+          fi
+          if git diff --quiet HEAD^ HEAD -- "${inputs[@]}"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: jg-byte/actions/kani@3fafd55abf790ad36d6c27b3e5f9476d7a5f48cd
+        if: steps.scope.outputs.skip != 'true'
+
   compatibility:
     name: Check minimum Rust and embedded targets
     runs-on: ubuntu-24.04
@@ -92,7 +116,7 @@ jobs:
   check:
     name: All required checks passed
     if: always()
-    needs: [checks, compatibility, deny, codeql]
+    needs: [checks, compatibility, deny, codeql, kani]
     permissions: {}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

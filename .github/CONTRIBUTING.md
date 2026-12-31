@@ -39,6 +39,10 @@ For changes to admission or retry behavior, include a regression test and
 check the [model and property tests](../README.md#verification). Exercise
 the relevant feature combinations, including those without `std`.
 
+Run `cargo kani --lib` to check the Rust proofs locally. CI runs Kani on
+pull requests that change the source, Cargo files or CI workflow, and on
+scheduled and manual runs.
+
 ## Maintainer review
 
 The **Contributor agreement** check identifies the PR author, commit
