@@ -7,8 +7,8 @@
 <!-- List the checks you ran and their results. -->
 
 <!--
-After opening the PR, each external author posts the following comment to accept
-the contributor agreement at https://github.com/jg-byte/flowlimit/blob/main/CLA.md
+First contribution only. Read https://github.com/jg-byte/flowlimit/blob/main/CLA.md
+and, if you agree, post this comment from your account after opening the PR.
 
 I accept the flowlimit Contributor License Agreement v1.0.
 -->
