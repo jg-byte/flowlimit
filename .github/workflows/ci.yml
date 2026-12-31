@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The close handler in cache-cleanup.yml takes over the same PR group.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: setpriv --no-new-privs bash --noprofile --norc -eo pipefail {0}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  checks:
+    name: Lint, test and verify the rate equations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Install Z3
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z3
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reuse compiled dependencies
+        uses: ./.github/actions/cargo-cache
+      - name: Check formatting, Clippy and rustdoc
+        run: make check-fmt lint doc
+      - name: Test the Rust style rules and scan the crate
+        if: ${{ !cancelled() }}
+        env:
+          VERSION: 12.30.1
+          SHA256: 49bb526fbc273538be733746d044ac016f20b12c74bf57dd35f5296c433ca2c2
+        run: |
+          tools=$(mktemp -d "$RUNNER_TEMP/pnpm.XXXXXXXX")
+          curl -fsSL --retry 3 -o "$tools/pnpm.tar.gz" \
+            "https://github.com/pnpm/pnpm/releases/download/v$VERSION/pnpm-linux-x64.tar.gz"
+          echo "$SHA256  $tools/pnpm.tar.gz" | sha256sum --check
+          tar -xzf "$tools/pnpm.tar.gz" -C "$tools"
+          PATH="$tools:$PATH" make test-style style
+      - name: Test all four feature combinations
+        env:
+          PROPTEST_CASES: "4096"
+        run: make test
+      - name: Verify the arithmetic model
+        run: make prove
+      - name: Build the packaged crate
+        run: cargo package --locked
+
+  compatibility:
+    name: Check minimum Rust and embedded targets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the minimum Rust version
+        run: |
+          msrv=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["rust-version"])')
+          rustup toolchain install "$msrv" --profile minimal --no-self-update
+          cargo +"$msrv" test --locked --all-features
+      - name: Check the core without a standard library or allocator
+        run: |
+          rustup target add thumbv7em-none-eabi
+          cargo check --locked --lib --no-default-features --target thumbv7em-none-eabi
+          cargo check --locked --lib --no-default-features --features async-retry --target thumbv7em-none-eabi
+
+  deny:
+    uses: ./.github/workflows/deny.yml
+
+  codeql:
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/scan.yml
+
+  # The one status that main requires.
+  check:
+    name: All required checks passed
+    if: always()
+    needs: [checks, compatibility, deny, codeql]
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every check to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [[ "$result" == success ]]; done

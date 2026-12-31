@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: GPL-3.0-only
+id: iterator-in-loop-header
+language: Rust
+severity: warning
+message: Give the iterator a descriptive name before the loop.
+rule:
+  kind: call_expression
+  inside: { kind: for_expression, field: value }
+  has:
+    field: function
+    kind: field_expression
+    has:
+      field: field
+      regex: '^(map|flat_map|filter|filter_map|enumerate|zip|skip|take|chain|rev|flatten|copied|cloned|map_while|skip_while|take_while)$'
+---
+id: iterator-for-each
+language: Rust
+severity: warning
+message: Prefer a for loop for side effects.
+rule:
+  pattern: $ITER.for_each($F)
+---
+id: check-then-unwrap
+language: Rust
+severity: warning
+message: Bind the value with if let or match so the check and extraction cannot diverge.
+rule:
+  any:
+    - pattern: $VALUE.unwrap()
+    - pattern: $VALUE.expect($MSG)
+    - pattern: $VALUE.unwrap_err()
+    - pattern: $VALUE.expect_err($MSG)
+  inside:
+    kind: block
+    stopBy: end
+    inside:
+      kind: if_expression
+      field: consequence
+      has:
+        field: condition
+        any:
+          - pattern: $VALUE.is_some()
+          - pattern: $VALUE.is_ok()
+          - pattern: $VALUE.is_err()
+constraints:
+  VALUE:
+    any:
+      - kind: identifier
+      - kind: field_expression
+        not: { has: { kind: call_expression, stopBy: end } }
+---
+id: catch-unwind
+language: Rust
+severity: warning
+message: Do not rely on unwinding. The release build aborts on panic.
+rule:
+  kind: call_expression
+  has: { field: function, regex: '(^|::)catch_unwind$' }
+---
+id: poisoned-lock
+language: Rust
+severity: warning
+message: Propagate the failure or stop using the poisoned lock.
+rule:
+  kind: scoped_identifier
+  regex: '(^|::)PoisonError::(into_inner|get_ref|get_mut)$'
+---
+id: explicit-binding-type
+language: Rust
+severity: info
+message: Consider putting the result type on the binding.
+rule:
+  kind: let_declaration
+  not:
+    has: { field: type, regex: '.' }
+  has:
+    field: value
+    any:
+      - pattern: $TEXT.parse::<$TYPE>()?
+      - pattern: $TEXT.parse::<$TYPE>().unwrap()
+      - pattern: $TEXT.parse::<$TYPE>().expect($REASON)
+      - pattern: $TEXT.parse()?
+      - pattern: $VALUE.into()
+      - pattern: $ITER.collect::<$TYPE>()
+---
+id: format-skip
+language: Rust
+severity: info
+message: Reserve rustfmt skips for generated code and deliberate manual alignment.
+rule:
+  kind: attribute
+  has: { kind: scoped_identifier, regex: '^rustfmt::skip$' }
+---
+id: before-main
+language: Rust
+severity: error
+message: Run initialization explicitly after the program starts.
+rule:
+  kind: attribute
+  has:
+    any:
+      - kind: identifier
+        regex: '^ctor$'
+      - kind: scoped_identifier
+        regex: '^(::)?ctor::ctor$'
